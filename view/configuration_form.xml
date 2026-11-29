@@ -6,5 +6,6 @@ this repository contains the full copyright notices and license terms. -->
         <separator id="invoice_report" string="Invocie Report" colspan="4"/>
         <label name="invoice_action_report"/>
         <field name="invoice_action_report"/>
+        <field name="shared_invoice_reports" mode="tree" colspan="4"/>
     </xpath>
 </data>

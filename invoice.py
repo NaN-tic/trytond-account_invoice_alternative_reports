@@ -53,7 +53,7 @@ class Invoice(metaclass=PoolMeta):
         return [ar.report.id for ar in self.party.alternative_reports
             if ar.model_name == 'account.invoice']
 
-    @fields.depends('party')
+    @fields.depends('party', 'company')
     def on_change_with_available_reports(self, name=None):
         if not self.party:
             return []
@@ -62,9 +62,14 @@ class Invoice(metaclass=PoolMeta):
         default_report = self.default_invoice_action_report()
         if default_report and default_report not in alternative_reports:
             alternative_reports.append(default_report)
-        return alternative_reports
+        if self.company:
+            SharedReport = Pool().get('account.configuration.invoice_report')
+            alternative_reports.extend(line.report.id for line in
+                SharedReport.search([('company', '=', self.company.id)]))
+        return list(dict.fromkeys(alternative_reports))
 
-    @fields.depends('invoice_action_report')
+    @fields.depends('invoice_action_report',
+        methods=['on_change_with_available_reports'])
     def on_change_party(self):
         super().on_change_party()
         if not self.party:
@@ -76,7 +81,9 @@ class Invoice(metaclass=PoolMeta):
         elif alternative_reports and len(alternative_reports) > 1:
             # force the user to choose one
             self.invoice_action_report = None
-        elif not self.invoice_action_report:
+        elif (not self.invoice_action_report
+                or self.invoice_action_report.id not in
+                self.on_change_with_available_reports()):
             self.invoice_action_report = self.default_invoice_action_report()
 
     @dualmethod

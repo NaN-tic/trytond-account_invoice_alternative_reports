@@ -6,6 +6,18 @@ msgctxt "field:account.configuration,invoice_action_report:"
 msgid "Invoice Report Template"
 msgstr "Plantilla informe factura"
 
+msgctxt "field:account.configuration,shared_invoice_reports:"
+msgid "Shared Invoice Report Templates"
+msgstr "Plantilles d’informe de factura compartides"
+
+msgctxt "field:account.configuration.invoice_report,company:"
+msgid "Company"
+msgstr "Empresa"
+
+msgctxt "field:account.configuration.invoice_report,report:"
+msgid "Report"
+msgstr "Informe"
+
 msgctxt "field:account.configuration.company,company:"
 msgid "Company"
 msgstr "Empresa"
@@ -29,6 +41,10 @@ msgstr "Informe per defecte que s’utilitza quan es crea una factura nova"
 msgctxt "model:account.configuration.company,name:"
 msgid "Account Configuration per Company"
 msgstr "Configuració del compte per empresa"
+
+msgctxt "model:ir.message,text:msg_company_report_uniq"
+msgid "This invoice report template is already shared by this company."
+msgstr "Aquesta empresa ja comparteix aquesta plantilla d’informe de factura."
 
 msgctxt "selection:party.alternative_report,model_name:"
 msgid "Invoice"
