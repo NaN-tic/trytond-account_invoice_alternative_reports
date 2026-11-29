@@ -99,6 +99,8 @@ class Test(unittest.TestCase):
         Config = Model.get('account.configuration')
         config = Config(1)
         config.invoice_action_report = invoice_report1
+        shared_report = config.shared_invoice_reports.new()
+        shared_report.report = invoice_report3
         config.save()
 
         # Create party without alternative report
@@ -132,6 +134,13 @@ class Test(unittest.TestCase):
         # Check invoice's report is default invoice report
         self.assertEqual(invoice.invoice_action_report, invoice_report1)
 
+        self.assertCountEqual(invoice.available_reports,
+            [invoice_report1, invoice_report3])
+        invoice.invoice_action_report = invoice_report3
+        invoice.save()
+        invoice.reload()
+        self.assertEqual(invoice.invoice_action_report, invoice_report3)
+
         # Change invoice's party to party with one alternative report
         invoice.party = party2
 
@@ -140,6 +149,9 @@ class Test(unittest.TestCase):
 
         # Change invoice's party to party with two alternative report
         invoice.party = party3
+
+        self.assertCountEqual(invoice.available_reports,
+            [invoice_report1, invoice_report2, invoice_report3])
 
         # Check invoice's report is empty
         self.assertEqual(invoice.invoice_action_report, None)

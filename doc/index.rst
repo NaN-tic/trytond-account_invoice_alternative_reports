@@ -5,8 +5,10 @@ Allow to define alternative reports for Invoices by party.
 
 Add a new field in Invoice to select the report to use.
 
-The user can choose between default report and invoice's party alternative
-reports.
+In Accounting Configuration, add shared invoice report templates for each
+company. On a draft invoice, the user can choose the default report, a shared
+report for the invoice's company, or an alternative report for its party.
+Shared templates do not change the automatic selection described below.
 
 If the party doesn't have any alternative report, the default report is used.
 
