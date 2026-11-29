@@ -5,8 +5,10 @@ Permite definir informes alternativos para las facturas por tercero.
 
 Añade un nuevo campo en la factura para seleccionar el informe que se usará.
 
-El usuario puede elegir entre el informe por defecto y las alternativas
-definidas en el terero de la factura.
+En la configuración contable se pueden añadir plantillas compartidas por
+empresa. En una factura en borrador se puede elegir el informe por defecto,
+una plantilla compartida de su empresa o una alternativa del tercero.
+Las plantillas compartidas no cambian la selección automática descrita a continuación.
 
 Si el tercero no tiene ningún informe alternativo, se usa el informe por
 defecto.

@@ -9,6 +9,7 @@ def register():
     Pool.register(
         configuration.AccountConfiguration,
         configuration.AccountConfigurationCompany,
+        configuration.ConfigurationInvoiceReport,
         invoice.Invoice,
         invoice.PartyAlternativeReport,
         module='account_invoice_alternative_reports', type_='model')
