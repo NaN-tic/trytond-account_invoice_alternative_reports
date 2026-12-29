@@ -50,6 +50,15 @@ class ConfigurationInvoiceReport(ModelSQL, ModelView):
     def default_company():
         return Transaction().context.get('company')
 
+    def get_rec_name(self, name):
+        if self.report:
+            return self.report.rec_name
+        return super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('report.rec_name', *clause[1:])]
+
 
 class AccountConfigurationCompany(ModelSQL, CompanyValueMixin):
     'Account Configuration per Company'
