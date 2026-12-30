@@ -53,3 +53,19 @@ msgstr "Factura"
 msgctxt "view:account.configuration:"
 msgid "Invocie Report"
 msgstr "Informe factura"
+
+msgctxt "field:account.configuration.invoice_report,configuration:"
+msgid "Configuration"
+msgstr "Configuración"
+
+msgctxt "model:account.configuration.company,string:"
+msgid "Account Configuration Company"
+msgstr "Configuración de cuenta por empresa"
+
+msgctxt "model:account.configuration.invoice_report,string:"
+msgid "Account Configuration Invoice Report"
+msgstr "Configuración contable del informe de factura"
+
+msgctxt "model:ir.rule.group,name:rule_group_shared_invoice_report"
+msgid "Shared invoice report template per company"
+msgstr "Plantilla de informe de factura compartida por empresa"
